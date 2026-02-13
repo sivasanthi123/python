@@ -1,0 +1,48 @@
+days=input("enter a day is weekend or normal or festival:")
+age=int(input("enter the age:"))
+mode=input("enter a mode:")
+price = int(input("enter the price:"))
+card_mode = price+(price*0.10)
+child_price = price/2
+child_festival_price=child_price*2
+child_festival_card_mode = child_festival_price+(price*0.10)
+discount = price - (price*0.20)
+child_normal_card_price=child_price+(price*0.10)
+sc=discount+(price*0.10)
+if (days == "weekend" or days == "festival"):
+   if age <= 10:
+    if mode == "cash":
+      print(f"price is:{child_festival_price}")
+    else:
+      print(f"price is:{child_festival_card_mode}")
+   elif age > 10 and age < 50:
+    if mode == "cash":
+      print(f"price is:{price*2}")
+    else:
+      print(f"price is:{card_mode*2}")
+   elif age >= 50:
+    if mode == "cash":
+      print(f"price is:{discount*2}")
+    else:
+      print(f"price is:{sc*2}")
+  
+   elif days == "normal":
+    if age <= 10:
+      if mode == "cash":
+        print(f"price is:{child_price}")
+      else:
+        print(f"price is:{card_mode}")
+   elif age > 10 and age < 50:
+      if mode == "cash":
+        print(f"price is:{price}")
+      else:
+        print(f"price is:{child_normal_card_price}")
+   elif age >= 50:
+      if mode == "cash":
+        print(f"price is:{discount}")
+      else:
+        print(f"price is:{sc}")
+   else:
+      print("vaild age")
+else: 
+    print("enter vaild day")
